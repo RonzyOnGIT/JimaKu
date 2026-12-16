@@ -2,9 +2,7 @@
 from yt_dlp import YoutubeDL
 from pprint import pprint
 
-# so what method does this file need
 # this file will directly call ytdlp apis, then just call other methods to transcribe
-# it will then return the subtitle file back to application so 
 
 # downloads video and audio
 # consider paths parameter to specify where to download the video to
@@ -33,9 +31,7 @@ requested_formats: [
 # returns (merged video file, audio track, video track no audio)
 def download_video(url: str) -> tuple[str, str, str]:
     with YoutubeDL(params=vid_options) as ydl:
-        # return_value = ydl.download([url])
         info = ydl.extract_info(url, download=True)
-        # pprint(info["requested_downloads"])
         response_object = info["requested_downloads"][0]
         merged_video_file_path = response_object["filepath"]
 

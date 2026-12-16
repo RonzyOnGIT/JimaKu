@@ -3,14 +3,12 @@
 import whisper
 from whisper.utils import get_writer
 
-
 def transcribe_audio_file(model: whisper.Whisper, audio_file: str):
-    res = model.transcribe(audio_file, language="ja")
-    print(res["text"])
-    breakpoint()
-    # return transcribed text
-
-
-
-
+    try:
+        res = model.transcribe(audio_file, language="ja")
+        subtitle_obj = get_writer("srt", ".")
+        subtitle_obj(res, audio_file)
+    except Exception as e:
+        traceback.print_exc()
+        print(f"error transcribing: {str(e)}")
 
