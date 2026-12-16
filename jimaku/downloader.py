@@ -10,7 +10,8 @@ from pprint import pprint
 # consider paths parameter to specify where to download the video to
 vid_options = {
     "keepvideo": True,
-    "format": "bestvideo+bestaudio"
+    "format": "bestvideo+bestaudio",
+    "outtmpl": "%(title).200B [%(id)s].%(ext)s"
 }
 
 '''
